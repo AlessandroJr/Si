@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true"
+    android:isScrollContainer="true"
+    android:scrollbars="vertical"
+    android:background="@color/ecoruta_card_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Encabezado -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dialog_new_vehicle_title"
+            android:textColor="@color/ecoruta_text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dialog_new_vehicle_desc"
+            android:textColor="@color/ecoruta_text_secondary"
+            android:textSize="13sp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Tarjeta Informativa de Flota -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            app:cardBackgroundColor="@color/ecoruta_primary_light"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/ecoruta_primary_soft"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dialog_vehicle_unit_header"
+                    android:textColor="@color/ecoruta_primary_dark"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dialog_vehicle_initial_state"
+                    android:textColor="@color/ecoruta_text_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Campo Placa -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilPlacaVehiculo"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:hint="@string/hint_vehicle_plate"
+            app:boxStrokeColor="@color/ecoruta_primary"
+            app:hintTextColor="@color/ecoruta_primary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtPlacaVehiculo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapCharacters"
+                android:maxLength="10"
+                android:textColor="@color/ecoruta_text_primary" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Campo Tipo de Vehículo -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilTipoVehiculo"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:hint="@string/hint_vehicle_type"
+            app:boxStrokeColor="@color/ecoruta_primary"
+            app:hintTextColor="@color/ecoruta_primary">
+
+            <AutoCompleteTextView
+                android:id="@+id/actvTipoVehiculo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text"
+                android:textColor="@color/ecoruta_text_primary" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Campo Capacidad (Toneladas) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilCapacidadVehiculo"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:hint="@string/hint_vehicle_capacity"
+            app:boxStrokeColor="@color/ecoruta_primary"
+            app:hintTextColor="@color/ecoruta_primary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtCapacidadVehiculo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:text="15.0"
+                android:textColor="@color/ecoruta_text_primary" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Campo Código QR (Opcional) -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilCodigoQrVehiculo"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:hint="@string/hint_vehicle_qr"
+            app:boxStrokeColor="@color/ecoruta_primary"
+            app:hintTextColor="@color/ecoruta_primary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtCodigoQrVehiculo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapCharacters"
+                android:textColor="@color/ecoruta_text_primary" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Botones de Acción -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end|center_vertical"
+            android:layout_marginTop="12dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCancelarFormularioVehiculo"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:minHeight="40dp"
+                android:text="@string/btn_cancel"
+                android:textColor="@color/ecoruta_text_secondary"
+                android:layout_marginEnd="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGuardarVehiculo"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:minHeight="40dp"
+                android:text="@string/btn_register_vehicle"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                app:backgroundTint="@color/ecoruta_primary"
+                app:cornerRadius="8dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

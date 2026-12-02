@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="5dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardBackgroundColor="@color/ecoruta_card_background"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="1dp"
+    app:strokeColor="@color/ecoruta_card_border"
+    app:strokeWidth="1dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="14dp">
+
+        <TextView
+            android:id="@+id/txtCodigo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            tools:text="RUT-USAT-01"
+            android:textColor="@color/ecoruta_text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/txtPorcentaje"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/txtPorcentaje"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="0%"
+            android:textColor="@color/ecoruta_primary_dark"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@+id/imgFecha"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginTop="8dp"
+            android:contentDescription="Fecha y turno"
+            android:src="@drawable/ic_schedule"
+            app:tint="@color/ecoruta_icon_secondary"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txtCodigo" />
+
+        <TextView
+            android:id="@+id/txtFechaTurno"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            tools:text="11-11-2026 · Mañana"
+            android:textColor="@color/ecoruta_text_secondary"
+            android:textSize="14sp"
+            app:layout_constraintStart_toEndOf="@id/imgFecha"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/imgFecha"
+            app:layout_constraintBottom_toBottomOf="@id/imgFecha" />
+
+        <ImageView
+            android:id="@+id/imgOperario"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginTop="6dp"
+            android:contentDescription="Operario"
+            android:src="@drawable/ic_person"
+            app:tint="@color/ecoruta_icon_secondary"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/imgFecha" />
+
+        <TextView
+            android:id="@+id/txtOperario"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            tools:text="Juan Pérez Sánchez"
+            android:textColor="@color/ecoruta_text_primary"
+            android:textSize="14sp"
+            app:layout_constraintStart_toEndOf="@id/imgOperario"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/imgOperario"
+            app:layout_constraintBottom_toBottomOf="@id/imgOperario" />
+
+        <ImageView
+            android:id="@+id/imgVehiculo"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginTop="6dp"
+            android:contentDescription="Vehículo"
+            android:src="@drawable/ic_truck"
+            app:tint="@color/ecoruta_icon_secondary"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/imgOperario" />
+
+        <TextView
+            android:id="@+id/txtVehiculo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            tools:text="ABC-123 · Compactador"
+            android:textColor="@color/ecoruta_text_secondary"
+            android:textSize="14sp"
+            app:layout_constraintStart_toEndOf="@id/imgVehiculo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/imgVehiculo"
+            app:layout_constraintBottom_toBottomOf="@id/imgVehiculo" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progressRuta"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:max="100"
+            app:trackCornerRadius="6dp"
+            app:indicatorColor="@color/ecoruta_primary"
+            app:trackColor="@color/ecoruta_chip_background"
+            app:layout_constraintTop_toBottomOf="@id/imgVehiculo"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipPuntos"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:clickable="false"
+            android:focusable="false"
+            android:minHeight="32dp"
+            tools:text="2/4 puntos"
+            android:textColor="@color/ecoruta_text_primary"
+            android:textSize="12sp"
+            app:chipBackgroundColor="@color/ecoruta_chip_background"
+            app:chipStrokeColor="@color/ecoruta_card_border"
+            app:chipStrokeWidth="1dp"
+            app:chipCornerRadius="16dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/progressRuta" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipEstado"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:clickable="false"
+            android:focusable="false"
+            android:minHeight="32dp"
+            tools:text="En curso"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:chipCornerRadius="16dp"
+            app:layout_constraintEnd_toStartOf="@id/imgChevron"
+            app:layout_constraintTop_toTopOf="@id/chipPuntos"
+            app:layout_constraintBottom_toBottomOf="@id/chipPuntos" />
+
+        <ImageView
+            android:id="@+id/imgChevron"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_marginStart="4dp"
+            android:contentDescription="Detalle"
+            android:src="@drawable/ic_chevron_right"
+            app:tint="@color/ecoruta_icon_secondary"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/chipEstado"
+            app:layout_constraintBottom_toBottomOf="@id/chipEstado" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

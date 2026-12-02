@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/menu_rutas_nuevo_punto"
+        android:title="@string/menu_register_point"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_rutas_nuevo_vehiculo"
+        android:title="@string/menu_register_vehicle"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_rutas_mis_incidencias"
+        android:title="@string/menu_my_incidences"
+        app:showAsAction="never" />
+</menu>

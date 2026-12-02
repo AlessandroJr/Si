@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+uploads/*
+!uploads/perfiles/
+!uploads/perfiles/*
+!uploads/evidencias/
+!uploads/evidencias/demo_evidencia_incidencia.png
+firebase/*.json

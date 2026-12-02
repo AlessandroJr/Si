@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- Paleta EcoRuta con alto contraste y legibilidad accesible -->
+    <color name="ecoruta_primary">#2E7D32</color>
+    <color name="ecoruta_primary_dark">#1B5E20</color>
+    <color name="ecoruta_primary_light">#E8F5E9</color>
+    <color name="ecoruta_primary_soft">#C8E6C9</color>
+    <color name="ecoruta_accent">#00796B</color>
+
+    <!-- Superficies y textos con alto contraste (cumple WCAG AAA) -->
+    <color name="ecoruta_background">#F4F6F4</color>
+    <color name="ecoruta_card_background">#FFFFFF</color>
+    <color name="ecoruta_card_border">#CBD5E1</color>
+    <color name="ecoruta_text_primary">#1C2826</color>
+    <color name="ecoruta_text_secondary">#455A64</color>
+    <color name="ecoruta_icon_secondary">#37474F</color>
+    <color name="ecoruta_chip_background">#ECEFF1</color>
+
+    <!-- Estados con contraste nítido texto/fondo -->
+    <color name="ecoruta_available">#1B5E20</color>
+    <color name="ecoruta_available_bg">#E8F5E9</color>
+    <color name="ecoruta_progress">#BF360C</color>
+    <color name="ecoruta_progress_bg">#FFE0B2</color>
+    <color name="ecoruta_pending">#0D47A1</color>
+    <color name="ecoruta_pending_bg">#E3F2FD</color>
+    <color name="ecoruta_danger">#B71C1C</color>
+    <color name="ecoruta_danger_bg">#FFEBEE</color>
+
+    <!-- Incidencias Resueltas: marco dorado distintivo -->
+    <color name="ecoruta_gold">#D4AF37</color>
+    <color name="ecoruta_gold_dark">#9A7B0C</color>
+    <color name="ecoruta_gold_bg">#FFF8E1</color>
+
+    <!-- Estado Pendiente en incidencias y puntos: tono amarillo accesible -->
+    <color name="ecoruta_pending_yellow">#B78103</color>
+    <color name="ecoruta_pending_yellow_text">#6D4C00</color>
+    <color name="ecoruta_pending_bg_yellow">#FFF9C4</color>
+
+    <!-- Neutros y utilitarios oscurecidos para evitar textos desvanecidos -->
+    <color name="neutral_400">#616161</color>
+    <color name="neutral_500">#424242</color>
+    <color name="light_grey">#B0BEC5</color>
+    <color name="red_600">#D32F2F</color>
+    <color name="red_700">#B71C1C</color>
+    <color name="blue_500">#1976D2</color>
+    <color name="amber_300">#FFD54F</color>
+    <color name="amber_700">#E65100</color>
+</resources>

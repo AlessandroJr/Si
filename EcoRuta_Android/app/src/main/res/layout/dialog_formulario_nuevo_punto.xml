@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true"
+    android:isScrollContainer="true"
+    android:scrollbars="vertical"
+    android:background="@color/ecoruta_card_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Encabezado -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dialog_new_point_title"
+            android:textColor="@color/ecoruta_text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dialog_new_point_desc"
+            android:textColor="@color/ecoruta_text_secondary"
+            android:textSize="13sp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp" />
+
+        <!-- Tarjeta Informativa de Coordenadas -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            app:cardBackgroundColor="@color/ecoruta_primary_light"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/ecoruta_primary_soft"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dialog_new_point_gps_fixed"
+                    android:textColor="@color/ecoruta_primary_dark"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtGpsConfirmado"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:text="Lat: -6.763400 · Lon: -79.865200"
+                    android:textColor="@color/ecoruta_text_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Campo Nombre -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilNombrePunto"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:hint="@string/hint_point_name"
+            app:boxStrokeColor="@color/ecoruta_primary"
+            app:hintTextColor="@color/ecoruta_primary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtNombrePunto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapWords"
+                android:textColor="@color/ecoruta_text_primary" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Campo Dirección / Referencia -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilDireccionPunto"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:hint="@string/hint_point_address"
+            app:boxStrokeColor="@color/ecoruta_primary"
+            app:hintTextColor="@color/ecoruta_primary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtDireccionPunto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences"
+                android:textColor="@color/ecoruta_text_primary" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Campo Código QR -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilCodigoQrPunto"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:hint="@string/hint_point_qr"
+            app:boxStrokeColor="@color/ecoruta_primary"
+            app:hintTextColor="@color/ecoruta_primary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtCodigoQrPunto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapCharacters"
+                android:textColor="@color/ecoruta_text_primary" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Campo Radio de Validación -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilRadioPunto"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:hint="@string/hint_point_radius"
+            app:boxStrokeColor="@color/ecoruta_primary"
+            app:hintTextColor="@color/ecoruta_primary">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtRadioPunto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:text="50"
+                android:textColor="@color/ecoruta_text_primary" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Botones de Acción -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="end|center_vertical"
+            android:layout_marginTop="12dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCancelarFormularioPunto"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:minHeight="40dp"
+                android:text="@string/btn_cancel"
+                android:textColor="@color/ecoruta_text_secondary"
+                android:layout_marginEnd="8dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGuardarPunto"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:minHeight="40dp"
+                android:text="@string/btn_save_point"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                app:backgroundTint="@color/ecoruta_primary"
+                app:cornerRadius="8dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

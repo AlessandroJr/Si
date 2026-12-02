@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/rutasFragment">
+
+    <fragment
+        android:id="@+id/rutasFragment"
+        android:name="com.example.ecoruta.ui.rutas.RutasFragment"
+        android:label="@string/menu_rutas"
+        tools:layout="@layout/fragment_rutas">
+        <action
+            android:id="@+id/action_rutasFragment_to_detalleRutaFragment"
+            app:destination="@id/detalleRutaFragment" />
+        <action
+            android:id="@+id/action_rutasFragment_to_incidenciasHistorialFragment"
+            app:destination="@id/incidenciasHistorialFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detalleRutaFragment"
+        android:name="com.example.ecoruta.ui.rutas.DetalleRutaFragment"
+        android:label="@string/title_detalle_ruta"
+        tools:layout="@layout/fragment_detalle_ruta">
+        <action
+            android:id="@+id/action_detalleRutaFragment_to_atenderPuntoFragment"
+            app:destination="@id/atenderPuntoFragment" />
+        <action
+            android:id="@+id/action_detalleRutaFragment_to_reportarIncidenciaFragment"
+            app:destination="@id/reportarIncidenciaFragment" />
+        <action
+            android:id="@+id/action_detalleRutaFragment_to_incidenciasHistorialFragment"
+            app:destination="@id/incidenciasHistorialFragment" />
+        <action
+            android:id="@+id/action_detalleRutaFragment_to_mapaRutaFragment"
+            app:destination="@id/mapaRutaFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/atenderPuntoFragment"
+        android:name="com.example.ecoruta.ui.puntos.AtenderPuntoFragment"
+        android:label="@string/title_atender_punto"
+        tools:layout="@layout/fragment_atender_punto" />
+
+    <fragment
+        android:id="@+id/reportarIncidenciaFragment"
+        android:name="com.example.ecoruta.ui.incidencias.ReportarIncidenciaFragment"
+        android:label="@string/title_reportar_incidencia"
+        tools:layout="@layout/fragment_reportar_incidencia" />
+
+    <fragment
+        android:id="@+id/incidenciasHistorialFragment"
+        android:name="com.example.ecoruta.ui.incidencias.IncidenciasHistorialFragment"
+        android:label="@string/title_incidencias_historial"
+        tools:layout="@layout/fragment_incidencias_historial" />
+
+    <fragment
+        android:id="@+id/mapaRutaFragment"
+        android:name="com.example.ecoruta.ui.mapa.MapaRutaFragment"
+        android:label="@string/title_mapa_recoleccion"
+        tools:layout="@layout/fragment_mapa_ruta" />
+
+    <fragment
+        android:id="@+id/supervisionFragment"
+        android:name="com.example.ecoruta.ui.supervision.SupervisionFragment"
+        android:label="@string/menu_supervision"
+        tools:layout="@layout/fragment_supervision">
+        <action
+            android:id="@+id/action_supervisionFragment_to_detalleRutaFragment"
+            app:destination="@id/detalleRutaFragment" />
+        <action
+            android:id="@+id/action_supervisionFragment_to_gestionUsuariosFragment"
+            app:destination="@id/gestionUsuariosFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/sincronizacionFragment"
+        android:name="com.example.ecoruta.ui.sync.SincronizacionFragment"
+        android:label="@string/title_cola_sync"
+        tools:layout="@layout/fragment_sincronizacion" />
+
+    <fragment
+        android:id="@+id/perfilFragment"
+        android:name="com.example.ecoruta.ui.perfil.PerfilFragment"
+        android:label="@string/menu_perfil"
+        tools:layout="@layout/fragment_perfil">
+        <action
+            android:id="@+id/action_perfilFragment_to_gestionUsuariosFragment"
+            app:destination="@id/gestionUsuariosFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/gestionUsuariosFragment"
+        android:name="com.example.ecoruta.ui.usuarios.GestionUsuariosFragment"
+        android:label="@string/title_gestion_usuarios"
+        tools:layout="@layout/fragment_gestion_usuarios" />
+
+</navigation>

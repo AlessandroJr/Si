@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/rutasFragment"
+        android:icon="@drawable/ic_route"
+        android:title="@string/menu_rutas" />
+
+    <item
+        android:id="@+id/mapaRutaFragment"
+        android:icon="@drawable/ic_map"
+        android:title="@string/menu_mapa" />
+
+    <item
+        android:id="@+id/sincronizacionFragment"
+        android:icon="@drawable/ic_sync"
+        android:title="@string/menu_pendientes" />
+
+    <item
+        android:id="@+id/supervisionFragment"
+        android:icon="@drawable/ic_dashboard"
+        android:title="@string/menu_supervision" />
+
+    <item
+        android:id="@+id/gestionUsuariosFragment"
+        android:icon="@drawable/ic_group"
+        android:title="@string/menu_usuarios" />
+
+    <item
+        android:id="@+id/perfilFragment"
+        android:icon="@drawable/person_24px"
+        android:title="@string/menu_perfil" />
+</menu>

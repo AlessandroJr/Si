@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/mapFragment"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/cardLeyendaMapa"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btnVolverMapa"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:contentDescription="Regresar"
+        app:backgroundTint="@color/ecoruta_card_background"
+        app:tint="@color/ecoruta_primary_dark"
+        app:srcCompat="@drawable/ic_arrow_back"
+        app:fabSize="mini"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Botón secundario para recentrar mapa en los puntos de la ruta (a la izquierda) -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/btnRecentrarRuta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="10dp"
+        android:contentDescription="Centrar mapa en la ruta"
+        app:backgroundTint="@color/ecoruta_card_background"
+        app:tint="@color/ecoruta_primary"
+        app:srcCompat="@drawable/ic_location"
+        app:fabSize="mini"
+        app:layout_constraintBottom_toTopOf="@id/btnSeleccionarRuta"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Botón principal para cambiar de ruta (a la izquierda para no tapar controles nativos de Google Maps) -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/btnSeleccionarRuta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginBottom="16dp"
+        android:text="@string/btn_choose_route"
+        android:textColor="@color/white"
+        android:textStyle="bold"
+        app:backgroundTint="@color/ecoruta_primary"
+        app:icon="@drawable/ic_route"
+        app:iconTint="@color/white"
+        app:layout_constraintBottom_toTopOf="@id/cardLeyendaMapa"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardLeyendaMapa"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/ecoruta_card_background"
+        app:cardElevation="6dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/txtInfoMapa"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/map_legend"
+                android:textColor="@color/ecoruta_text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/txtPuntoSeleccionadoMapa"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/map_marker_hint"
+                android:textColor="@color/ecoruta_text_secondary"
+                android:textSize="12sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnMapaComoLlegar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:backgroundTint="@color/ecoruta_primary"
+                android:text="@string/btn_how_to_get_there_maps"
+                android:textAllCaps="false"
+                android:visibility="gone" />
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

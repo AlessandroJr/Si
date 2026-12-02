@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Permite conexiones HTTP locales de laboratorio/LAN durante pruebas académicas.
+         En despliegue productivo debe restringirse a HTTPS (cleartextTrafficPermitted="false"). -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

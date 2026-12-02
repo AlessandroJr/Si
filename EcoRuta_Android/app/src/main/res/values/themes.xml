@@ -1,0 +1,61 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.EcoRuta" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/ecoruta_primary</item>
+        <item name="colorPrimaryDark">@color/ecoruta_primary_dark</item>
+        <item name="colorAccent">@color/ecoruta_accent</item>
+        <item name="colorSurface">@color/ecoruta_card_background</item>
+        <item name="colorOnSurface">@color/ecoruta_text_primary</item>
+        <item name="colorSurfaceVariant">@color/ecoruta_chip_background</item>
+        <item name="colorOnSurfaceVariant">@color/ecoruta_text_secondary</item>
+        <item name="android:windowBackground">@color/ecoruta_background</item>
+        <item name="android:textColorPrimary">@color/ecoruta_text_primary</item>
+        <item name="android:textColorSecondary">@color/ecoruta_text_secondary</item>
+        <item name="android:editTextColor">@color/ecoruta_text_primary</item>
+        <item name="colorControlNormal">@color/ecoruta_primary_dark</item>
+        <item name="actionMenuTextColor">@color/ecoruta_primary_dark</item>
+        <item name="android:statusBarColor">@color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+        <item name="alertDialogTheme">@style/EcoRutaAlertDialogTheme</item>
+        <item name="materialAlertDialogTheme">@style/EcoRutaAlertDialogTheme</item>
+    </style>
+
+    <style name="Theme.EcoRuta" parent="Base.Theme.EcoRuta" />
+
+    <style name="EcoRutaAlertDialogTheme" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/ecoruta_card_background</item>
+        <item name="colorOnSurface">@color/ecoruta_text_primary</item>
+        <item name="android:background">@color/ecoruta_card_background</item>
+        <item name="android:textColorPrimary">@color/ecoruta_text_primary</item>
+        <item name="android:textColorSecondary">@color/ecoruta_text_secondary</item>
+        <item name="buttonBarPositiveButtonStyle">@style/EcoRutaDialogButtonStyle</item>
+        <item name="buttonBarNegativeButtonStyle">@style/EcoRutaDialogButtonStyle</item>
+    </style>
+
+    <style name="EcoRutaDialogButtonStyle" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/ecoruta_primary_dark</item>
+    </style>
+
+    <style name="BottomNavigationStyle" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/ecoruta_primary_soft</item>
+        <item name="android:width">54dp</item>
+        <item name="android:height">32dp</item>
+    </style>
+
+    <style name="ToolbarTitleText" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/ecoruta_primary_dark</item>
+    </style>
+
+    <style name="EcoRutaSelectorDialogTheme" parent="Theme.EcoRuta">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.55</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

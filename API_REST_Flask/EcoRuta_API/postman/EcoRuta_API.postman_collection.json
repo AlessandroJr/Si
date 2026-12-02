@@ -1,0 +1,1414 @@
+{
+  "info": {
+    "_postman_id": "ecoruta-api-collection-v2-full",
+    "name": "EcoRuta API - Colección Completa de Pruebas",
+    "description": "Colección completa de todas las APIs REST de EcoRuta para pruebas funcionales, supervisión, operarios y fiscalización.\nServidor de Producción: https://ecoruta-api-production.up.railway.app\nServidor Local: http://localhost:5000",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://ecoruta-api-production.up.railway.app",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "token_supervisor",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "token_operario",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "token_fiscalizador",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "ruta_id_creada",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "punto_id_creado",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "00 - Salud y Estado de la API",
+      "item": [
+        {
+          "name": "Verificar Estado API (Ping)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [],
+              "query": []
+            },
+            "description": "Comprueba que el servidor REST Flask esté online en Railway o local."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "01 - Autenticación y Perfil",
+      "item": [
+        {
+          "name": "Login - Supervisor (Carlos Mendoza)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "description": "Inicia sesión como Supervisor. Guarda el JWT en {{token}} y {{token_supervisor}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"supervisor@ecoruta.com\",\n  \"password\": \"EcoRuta#2026\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var json = pm.response.json();",
+                  "    if (json.data && json.data.token) {",
+                  "        pm.collectionVariables.set(\"token\", json.data.token);",
+                  "        if (json.data.rol === \"Supervisor\") {",
+                  "            pm.collectionVariables.set(\"token_supervisor\", json.data.token);",
+                  "        } else if (json.data.rol === \"Operario\") {",
+                  "            pm.collectionVariables.set(\"token_operario\", json.data.token);",
+                  "        } else if (json.data.rol === \"Fiscalizador\") {",
+                  "            pm.collectionVariables.set(\"token_fiscalizador\", json.data.token);",
+                  "        }",
+                  "        console.log(\"Token guardado exitosamente para rol: \" + json.data.rol);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login - Operario (Juan Pérez)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "description": "Inicia sesión como Operario. Guarda el JWT en {{token}} y {{token_operario}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"operario@ecoruta.com\",\n  \"password\": \"EcoRuta#2026\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var json = pm.response.json();",
+                  "    if (json.data && json.data.token) {",
+                  "        pm.collectionVariables.set(\"token\", json.data.token);",
+                  "        if (json.data.rol === \"Supervisor\") {",
+                  "            pm.collectionVariables.set(\"token_supervisor\", json.data.token);",
+                  "        } else if (json.data.rol === \"Operario\") {",
+                  "            pm.collectionVariables.set(\"token_operario\", json.data.token);",
+                  "        } else if (json.data.rol === \"Fiscalizador\") {",
+                  "            pm.collectionVariables.set(\"token_fiscalizador\", json.data.token);",
+                  "        }",
+                  "        console.log(\"Token guardado exitosamente para rol: \" + json.data.rol);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login - Fiscalizador (María López)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "description": "Inicia sesión como Fiscalizador. Guarda el JWT en {{token}} y {{token_fiscalizador}}.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"fiscalizador@ecoruta.com\",\n  \"password\": \"EcoRuta#2026\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var json = pm.response.json();",
+                  "    if (json.data && json.data.token) {",
+                  "        pm.collectionVariables.set(\"token\", json.data.token);",
+                  "        if (json.data.rol === \"Supervisor\") {",
+                  "            pm.collectionVariables.set(\"token_supervisor\", json.data.token);",
+                  "        } else if (json.data.rol === \"Operario\") {",
+                  "            pm.collectionVariables.set(\"token_operario\", json.data.token);",
+                  "        } else if (json.data.rol === \"Fiscalizador\") {",
+                  "            pm.collectionVariables.set(\"token_fiscalizador\", json.data.token);",
+                  "        }",
+                  "        console.log(\"Token guardado exitosamente para rol: \" + json.data.rol);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Obtener Perfil Autenticado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/perfil",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "perfil"
+              ],
+              "query": []
+            },
+            "description": "Devuelve los datos del usuario dueño del token Bearer actual.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Registrar Token FCM Push",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/fcm-token",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "fcm-token"
+              ],
+              "query": []
+            },
+            "description": "Registra el token de Firebase Cloud Messaging del dispositivo del usuario.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fcm_token\": \"fcm_token_demo_dispositivo_android_12345\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Descargar Foto de Perfil",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/perfil/foto",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "perfil",
+                "foto"
+              ],
+              "query": []
+            },
+            "description": "Descarga el avatar fotográfico del usuario autenticado.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cerrar Sesión (Logout)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/auth/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ],
+              "query": []
+            },
+            "description": "Desasocia el token FCM de la sesión del usuario.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Catálogo de Usuarios",
+      "item": [
+        {
+          "name": "Listar Operarios Activos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/usuarios/operarios",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "operarios"
+              ],
+              "query": []
+            },
+            "description": "Lista de operarios municipales disponibles para asignación de rutas.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Supervisores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/usuarios/supervisores",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "supervisores"
+              ],
+              "query": []
+            },
+            "description": "Lista de supervisores registrados en el sistema.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Fiscalizadores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/usuarios/fiscalizadores",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "usuarios",
+                "fiscalizadores"
+              ],
+              "query": []
+            },
+            "description": "Lista de auditores y fiscalizadores ambientales.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 - Vehículos de Recolección",
+      "item": [
+        {
+          "name": "Listar Todos los Vehículos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/vehiculos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "vehiculos"
+              ],
+              "query": []
+            },
+            "description": "Lista del parque automotor (camiones compactadores, furgones, barrenderos).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Vehículos Disponibles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/vehiculos/disponibles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "vehiculos",
+                "disponibles"
+              ],
+              "query": []
+            },
+            "description": "Filtra solo los vehículos en estado Activo y listos para asignar.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Detalle de Vehículo por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/vehiculos/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "vehiculos",
+                "1"
+              ],
+              "query": []
+            },
+            "description": "Consulta placa, modelo, capacidad (m3/ton) y estado técnico de un vehículo.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 - Puntos de Recolección y Atención",
+      "item": [
+        {
+          "name": "Listar Catálogo de Puntos Activos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/puntos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "puntos"
+              ],
+              "query": []
+            },
+            "description": "Obtiene todos los puntos de acopio y contenedores activos con coordenadas.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Nuevo Punto Georreferenciado en Mapa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/puntos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "puntos"
+              ],
+              "query": []
+            },
+            "description": "Registra un nuevo punto en el mapa calculando lat/lon y validando QR único.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo_qr\": \"QR_PUNTO_PRUEBA_999\",\n  \"nombre\": \"Punto de Prueba Campus USAT Norte\",\n  \"direccion\": \"Av. San Josemaría Escrivá de Balaguer 855\",\n  \"latitud\": -6.7634,\n  \"longitud\": -79.8652,\n  \"radio_validacion\": 50\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var json = pm.response.json();",
+                  "    if (json.data && json.data.id) {",
+                  "        pm.collectionVariables.set(\"punto_id_creado\", json.data.id);",
+                  "        console.log(\"Nuevo punto creado con ID: \" + json.data.id);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Buscar Punto por Código QR",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/puntos/QR_PUNTO_001",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "puntos",
+                "QR_PUNTO_001"
+              ],
+              "query": []
+            },
+            "description": "Verifica los metadatos de un punto escaneando su QR.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atender Punto (QR + GPS + Foto opcional) [Req 10]",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/ruta-puntos/1/atender",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ruta-puntos",
+                "1",
+                "atender"
+              ],
+              "query": []
+            },
+            "description": "Registra la atención de una parada validando geofencing (50m) e idempotencia.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo_qr\": \"QR_PUNTO_001\",\n  \"lat_registro\": -6.7634,\n  \"lon_registro\": -79.8652,\n  \"observacion\": \"Atenci\\u00f3n confirmada dentro del radio de 50 metros\",\n  \"client_operation_id\": \"11111111-2222-3333-4444-555555555555\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 - Gestión y Ciclo de Vida de Rutas",
+      "item": [
+        {
+          "name": "Cambiar Estado de Ruta (Supervisor/Fiscalizador) [PUT]",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/rutas/1/estado",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "rutas",
+                "1",
+                "estado"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "Programada"
+                }
+              ]
+            },
+            "description": "Consulta rutas filtradas por estado (Programada, En curso, Finalizada), fecha o turno.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear Nueva Ruta de Recolección",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/rutas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "rutas"
+              ],
+              "query": []
+            },
+            "description": "Crea una nueva ruta exigiendo operario, vehículo y secuencia de paradas.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"RUT-TEST-API\",\n  \"fecha\": \"2026-11-16\",\n  \"turno\": \"Mañana\",\n  \"id_operario\": 2,\n  \"id_vehiculo\": 1,\n  \"puntos_ids\": [\n    1,\n    2,\n    3\n  ]\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    var json = pm.response.json();",
+                  "    if (json.data && json.data.id) {",
+                  "        pm.collectionVariables.set(\"ruta_id_creada\", json.data.id);",
+                  "        console.log(\"Nueva ruta creada con ID: \" + json.data.id);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Detalle de Ruta por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/rutas/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "rutas",
+                "1"
+              ],
+              "query": []
+            },
+            "description": "Consulta estado, avance porcentual, operario asignado y vehículo.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Paradas Ordenadas de Ruta [Req 5]",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/rutas/1/puntos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "rutas",
+                "1",
+                "puntos"
+              ],
+              "query": []
+            },
+            "description": "Obtiene las paradas de la ruta en su orden secuencial (Inicio, Segundo, Fin).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Asignar Operario y Vehículo a Ruta (Supervisor) [Req 6 - PUT]",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/rutas/1/asignar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "rutas",
+                "1",
+                "asignar"
+              ],
+              "query": []
+            },
+            "description": "Asigna o cambia el personal y vehículo de una ruta existente.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_operario\": 2,\n  \"id_vehiculo\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Iniciar Recorrido de Ruta (Operario) [Req 7]",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/rutas/1/iniciar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "rutas",
+                "1",
+                "iniciar"
+              ],
+              "query": []
+            },
+            "description": "Pasa la ruta a estado 'En curso' permitiendo atender paradas.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Finalizar Recorrido de Ruta (Operario) [Req 8]",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/rutas/1/finalizar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "rutas",
+                "1",
+                "finalizar"
+              ],
+              "query": []
+            },
+            "description": "Finaliza la ruta si no quedan puntos pendientes (Operario).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cierre Manual de Ruta (Supervisor por Imprevisto)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/rutas/1/finalizar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "rutas",
+                "1",
+                "finalizar"
+              ],
+              "query": []
+            },
+            "description": "Bypass de Supervisor para cerrar ruta con paradas pendientes ante imprevistos.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"Cierre forzoso por desperfecto mecánico del camión en trayecto\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cambiar Estado de Ruta (Supervisor/Fiscalizador) [PUT]",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/rutas/1/estado",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "rutas",
+                "1",
+                "estado"
+              ],
+              "query": []
+            },
+            "description": "Permite al Fiscalizador marcar una ruta como 'Observada' o auditarla.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"Observada\",\n  \"comentario\": \"Auditoría ambiental: contenedor desbordado\"\n}"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Historial y Trazabilidad de Ruta [Req 14]",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/rutas/1/historial",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "rutas",
+                "1",
+                "historial"
+              ],
+              "query": []
+            },
+            "description": "Línea de tiempo de cambios de estado y eventos de auditoría.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "06 - Reporte y Gestión de Incidencias",
+      "item": [
+        {
+          "name": "Registrar Incidencia en Parada (Operario) [Req 11]",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/ruta-puntos/1/incidencias",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ruta-puntos",
+                "1",
+                "incidencias"
+              ],
+              "query": []
+            },
+            "description": "El operario reporta una incidencia tipificada adjuntando evidencia.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo\": \"Acceso bloqueado\",\n  \"descripcion\": \"Calle cerrada por obras municipales, no se pudo ingresar.\",\n  \"client_operation_id\": \"99999999-8888-7777-6666-555555555555\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Incidencias de una Ruta [Req 12]",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/rutas/1/incidencias",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "rutas",
+                "1",
+                "incidencias"
+              ],
+              "query": []
+            },
+            "description": "Consulta las anomalías registradas durante el recorrido de una ruta.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar Estado de Incidencia (Supervisor/Fiscalizador) [Req 13 - PUT]",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/incidencias/1/estado",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "incidencias",
+                "1",
+                "estado"
+              ],
+              "query": []
+            },
+            "description": "Actualiza la incidencia a 'Revisada' o 'Resuelta' (auto-atiende el punto).",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"Revisada\",\n  \"observacion\": \"Fiscalizador valid\\u00f3 el reporte en terreno.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Descargar Archivo de Evidencia Protegido",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/evidencias/demo_evidencia_incidencia.png",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "evidencias",
+                "demo_evidencia_incidencia.png"
+              ],
+              "query": []
+            },
+            "description": "Descarga la foto de evidencia validando el JWT Bearer.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar Mis Incidencias (Operario actual)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/incidencias/mias",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "incidencias",
+                "mias"
+              ]
+            },
+            "description": "Lista todas las incidencias reportadas por el usuario autenticado (Operario)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "07 - Panel de Supervisión y Métricas",
+      "item": [
+        {
+          "name": "Resumen General de Supervisión (KPIs)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/supervision/resumen",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "supervision",
+                "resumen"
+              ],
+              "query": []
+            },
+            "description": "Devuelve total de rutas, porcentaje de cumplimiento, camiones en campo e incidencias.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Monitoreo de Rutas Activas en Vivo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/supervision/rutas-activas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "supervision",
+                "rutas-activas"
+              ],
+              "query": []
+            },
+            "description": "Listado de rutas 'En curso' para el mapa de seguimiento en tiempo real.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Incidencias Críticas Recientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/supervision/incidencias-recientes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "supervision",
+                "incidencias-recientes"
+              ],
+              "query": []
+            },
+            "description": "Últimas incidencias reportadas que requieren atención de supervisión.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

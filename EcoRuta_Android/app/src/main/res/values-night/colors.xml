@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+    <!-- Paleta EcoRuta modo oscuro: alto contraste y elegancia -->
+    <color name="ecoruta_primary">#4CAF50</color>
+    <color name="ecoruta_primary_dark">#81C784</color>
+    <color name="ecoruta_primary_light">#1B3B22</color>
+    <color name="ecoruta_primary_soft">#254E2C</color>
+    <color name="ecoruta_accent">#4DB6AC</color>
+
+    <!-- Superficies oscuras escalonadas para profundidad visual -->
+    <color name="ecoruta_background">#121212</color>
+    <color name="ecoruta_card_background">#1E1E1E</color>
+    <color name="ecoruta_card_border">#383838</color>
+    <color name="ecoruta_text_primary">#F8FAFC</color>
+    <color name="ecoruta_text_secondary">#94A3B8</color>
+    <color name="ecoruta_icon_secondary">#CBD5E1</color>
+    <color name="ecoruta_chip_background">#2A2A2A</color>
+
+    <!-- Estados en modo oscuro: fondos atenuados y textos luminosos -->
+    <color name="ecoruta_available">#81C784</color>
+    <color name="ecoruta_available_bg">#1B3820</color>
+    <color name="ecoruta_progress">#FFB74D</color>
+    <color name="ecoruta_progress_bg">#3E2723</color>
+    <color name="ecoruta_pending">#90CAF9</color>
+    <color name="ecoruta_pending_bg">#102A45</color>
+    <color name="ecoruta_danger">#EF9A9A</color>
+    <color name="ecoruta_danger_bg">#421B1B</color>
+
+    <!-- Incidencias Resueltas: marco dorado luminoso -->
+    <color name="ecoruta_gold">#FFD700</color>
+    <color name="ecoruta_gold_dark">#FFE082</color>
+    <color name="ecoruta_gold_bg">#3E3402</color>
+
+    <!-- Estado Pendiente: amarillo vibrante sobre oscuro -->
+    <color name="ecoruta_pending_yellow">#FFD54F</color>
+    <color name="ecoruta_pending_yellow_text">#FFE082</color>
+    <color name="ecoruta_pending_bg_yellow">#3E3500</color>
+
+    <!-- Neutros y utilitarios para modo oscuro -->
+    <color name="neutral_400">#9E9E9E</color>
+    <color name="neutral_500">#BDBDBD</color>
+    <color name="light_grey">#424242</color>
+    <color name="red_600">#EF5350</color>
+    <color name="red_700">#E57373</color>
+    <color name="blue_500">#42A5F5</color>
+    <color name="amber_300">#FFE082</color>
+    <color name="amber_700">#FFB74D</color>
+</resources>

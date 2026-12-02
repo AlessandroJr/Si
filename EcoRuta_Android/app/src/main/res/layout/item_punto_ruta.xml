@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="6dp"
+    app:cardBackgroundColor="@color/ecoruta_card_background"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="2dp"
+    app:strokeColor="@color/ecoruta_card_border"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Fila superior: Orden + Nombre + Secuencia + Chip Estado -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/txtOrden"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_badge_orden"
+                android:gravity="center"
+                android:text="1"
+                android:textColor="@color/white"
+                android:textStyle="bold"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtSecuencia"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge_secuencia"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="2dp"
+                    tools:text="1° · Inicio"
+                    android:textColor="@color/ecoruta_primary_dark"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="3dp" />
+
+                <TextView
+                    android:id="@+id/txtNombrePunto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:text="Punto USAT - Puerta Principal"
+                    android:textColor="@color/ecoruta_text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtDireccionPunto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    tools:text="Av. San Josemaría Escrivá"
+                    android:textColor="@color/ecoruta_text_secondary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipEstadoPunto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:clickable="false"
+                android:focusable="false"
+                android:minHeight="32dp"
+                tools:text="Pendiente"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtDistanciaPunto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            tools:text="QR: QR_PUNTO_001 · Distancia: —"
+            android:textColor="@color/ecoruta_text_secondary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <!-- Sección de botones de acción rediseñada -->
+        <LinearLayout
+            android:id="@+id/layoutAccionesPunto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical">
+
+            <!-- Fila de acciones secundarias equilibrada -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnComoLlegar"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:text="@string/btn_how_to_get_there"
+                    android:textColor="@color/ecoruta_primary_dark"
+                    app:strokeColor="@color/ecoruta_primary"
+                    app:cornerRadius="8dp"
+                    android:textAllCaps="false"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnIncidenciaPunto"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/btn_incidencia"
+                    android:textColor="@color/ecoruta_danger"
+                    app:strokeColor="@color/ecoruta_danger"
+                    app:icon="@drawable/ic_warning"
+                    app:iconGravity="textStart"
+                    app:iconTint="@color/ecoruta_danger"
+                    app:iconSize="16dp"
+                    app:iconPadding="4dp"
+                    app:cornerRadius="8dp"
+                    android:textAllCaps="false"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnVerQr"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/btn_view_qr"
+                    android:textColor="@color/ecoruta_primary_dark"
+                    app:strokeColor="@color/ecoruta_primary"
+                    app:icon="@drawable/ic_qr"
+                    app:iconGravity="textStart"
+                    app:iconTint="@color/ecoruta_primary_dark"
+                    app:iconSize="16dp"
+                    app:iconPadding="4dp"
+                    app:cornerRadius="8dp"
+                    android:textAllCaps="false"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Botón de ATENDER equilibrado y de fácil acceso -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAtenderPunto"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:minHeight="42dp"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="@color/ecoruta_primary"
+                android:textColor="@color/white"
+                android:text="@string/btn_scan_and_attend"
+                app:icon="@drawable/ic_qr"
+                app:iconGravity="textStart"
+                app:iconPadding="8dp"
+                app:iconTint="@color/white"
+                app:cornerRadius="8dp"
+                android:textAllCaps="false"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <!-- Botón de VER EVIDENCIA cuando el punto está Atendido (Auditoría Fiscalizador y Supervisor) -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnVerEvidencia"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:minHeight="40dp"
+                android:layout_marginTop="6dp"
+                android:text="@string/btn_view_evidence"
+                android:textColor="@color/ecoruta_primary_dark"
+                app:strokeColor="@color/ecoruta_primary"
+                app:cornerRadius="8dp"
+                android:textAllCaps="false"
+                android:textSize="12sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>
