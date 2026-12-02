@@ -13,7 +13,7 @@ try:
 except ImportError:
     HAS_FCM_DEPS = False
 
-#valida los puntos que no se pueda repetir los puntos
+#valida los puntos que no se pueda repetir los puntos en el android
 
 def _cargar_credenciales_fcm(scopes):
     """Carga credenciales Firebase desde FIREBASE_CREDENTIALS_JSON o archivo local."""
