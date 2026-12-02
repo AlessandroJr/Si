@@ -72,6 +72,19 @@ class PuntoService:
             connection.begin()
             repository = PuntoRepository(connection)
 
+            # Validar que no exista un punto duplicado (mismo nombre o misma ubicación)
+            nombre_norm = str(nombre).strip().lower()
+            for p in repository.listar_activos():
+                if str(p.get("nombre") or "").strip().lower() == nombre_norm:
+                    connection.rollback()
+                    return None, f"Ya existe un punto registrado con el nombre '{str(nombre).strip()}'", 409
+                try:
+                    if calcular_distancia_metros(lat_num, lon_num, float(p["latitud"]), float(p["longitud"])) < 2:
+                        connection.rollback()
+                        return None, f"Ya existe un punto registrado en esa ubicación ('{p.get('nombre')}')", 409
+                except (TypeError, ValueError):
+                    pass
+
             # Generar código QR si viene vacío
             if not codigo_qr or not str(codigo_qr).strip():
                 cursor = connection.cursor()
