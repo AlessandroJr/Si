@@ -1083,12 +1083,9 @@ public class RutasFragment extends Fragment {
         MaterialButton btnCancelar = dialogView.findViewById(R.id.btnCancelarMapa);
         MaterialButton btnConfirmar = dialogView.findViewById(R.id.btnConfirmarUbicacion);
 
-        // Centro inicial de cámara (campus USAT), sin punto seleccionado por defecto
-        final LatLng centroInicial = new LatLng(-6.763400, -79.865200);
-        final double[] coordenadas = new double[2];
-        final boolean[] ubicacionSeleccionada = new boolean[]{false};
-        final Marker[] markerSeleccion = new Marker[1];
-        txtCoords.setText(getString(R.string.dialog_select_point_map_tap));
+        // Coordenadas iniciales centradas en el campus USAT
+        final double[] coordenadas = new double[]{-6.763400, -79.865200};
+        txtCoords.setText(getString(R.string.map_coords_format, coordenadas[0], coordenadas[1]));
 
         AlertDialog dialogMapa = new AlertDialog.Builder(requireContext())
                 .setView(dialogView)
@@ -1120,20 +1117,21 @@ public class RutasFragment extends Fragment {
                 }
             }
 
-            googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(centroInicial, 16f));
+            // Marcador de selección para el nuevo punto (rojo, arrastrable)
+            LatLng posInicial = new LatLng(coordenadas[0], coordenadas[1]);
+            Marker markerSeleccion = googleMap.addMarker(new MarkerOptions()
+                    .position(posInicial)
+                    .title(getString(R.string.map_new_location_selected))
+                    .draggable(true));
+
+            googleMap.moveCamera(CameraUpdateFactory.newLatLngZoom(posInicial, 16f));
 
             // Tocar cualquier punto del mapa calcula y actualiza latitud y longitud
             googleMap.setOnMapClickListener(latLng -> {
                 coordenadas[0] = latLng.latitude;
                 coordenadas[1] = latLng.longitude;
-                ubicacionSeleccionada[0] = true;
-                if (markerSeleccion[0] == null) {
-                    markerSeleccion[0] = googleMap.addMarker(new MarkerOptions()
-                            .position(latLng)
-                            .title(getString(R.string.map_new_location_selected))
-                            .draggable(true));
-                } else {
-                    markerSeleccion[0].setPosition(latLng);
+                if (markerSeleccion != null) {
+                    markerSeleccion.setPosition(latLng);
                 }
                 txtCoords.setText(getString(R.string.map_coords_format, latLng.latitude, latLng.longitude));
             });
@@ -1146,7 +1144,6 @@ public class RutasFragment extends Fragment {
                 public void onMarkerDragEnd(@NonNull Marker m) {
                     coordenadas[0] = m.getPosition().latitude;
                     coordenadas[1] = m.getPosition().longitude;
-                    ubicacionSeleccionada[0] = true;
                     txtCoords.setText(getString(R.string.map_coords_format, coordenadas[0], coordenadas[1]));
                 }
             });
@@ -1160,24 +1157,6 @@ public class RutasFragment extends Fragment {
         btnCancelar.setOnClickListener(v -> dialogMapa.dismiss());
 
         btnConfirmar.setOnClickListener(v -> {
-            if (!ubicacionSeleccionada[0]) {
-                Toast.makeText(requireContext(), "Debe seleccionar una ubicación en el mapa", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            if (catalogo != null) {
-                float[] distancia = new float[1];
-                for (Map<String, Object> p : catalogo) {
-                    try {
-                        double lat = Double.parseDouble(p.get("latitud").toString());
-                        double lon = Double.parseDouble(p.get("longitud").toString());
-                        android.location.Location.distanceBetween(coordenadas[0], coordenadas[1], lat, lon, distancia);
-                        if (distancia[0] < 2f) {
-                            Toast.makeText(requireContext(), "Ya existe un punto registrado en esa ubicación", Toast.LENGTH_SHORT).show();
-                            return;
-                        }
-                    } catch (Exception ignored) {}
-                }
-            }
             dialogMapa.dismiss();
             mostrarDialogoFormularioPunto(
                     coordenadas[0],
@@ -1257,24 +1236,6 @@ public class RutasFragment extends Fragment {
                 edtCodigoQrPunto.setError(getString(R.string.error_point_qr_required));
                 edtCodigoQrPunto.requestFocus();
                 return;
-            }
-
-            if (catalogo != null) {
-                for (Map<String, Object> pto : catalogo) {
-                    if (pto == null) continue;
-                    String nomEx = pto.get("nombre") != null ? pto.get("nombre").toString().trim() : "";
-                    if (nomEx.equalsIgnoreCase(nombre)) {
-                        edtNombrePunto.setError("Ya existe un punto con este nombre");
-                        edtNombrePunto.requestFocus();
-                        return;
-                    }
-                    String qrEx = pto.get("codigo_qr") != null ? pto.get("codigo_qr").toString().trim() : "";
-                    if (qrEx.equalsIgnoreCase(qr)) {
-                        edtCodigoQrPunto.setError("Ya existe un punto con este código QR");
-                        edtCodigoQrPunto.requestFocus();
-                        return;
-                    }
-                }
             }
 
             int radio = 50;
